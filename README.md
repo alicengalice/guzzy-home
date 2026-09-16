@@ -1,6 +1,6 @@
 # Guzzy Home
 
-A private movie-night watchlist for you, your partner, and Gus, powered by Next.js and OMDb.
+A private movie-night watchlist powered by Next.js and OMDb.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
