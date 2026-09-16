@@ -105,13 +105,27 @@ h1 {
   margin: 14px 0 30px;
 }
 
-.running-dogs {
-  display: block;
-  height: auto;
+.running-dogs-embed {
   margin: -12px auto 20px;
+  max-width: 240px;
+  position: relative;
+  width: 100%;
+}
+
+.giphy-embed {
+  aspect-ratio: 1 / 1.48;
+  border: 0;
+  display: block;
   max-height: 96px;
-  max-width: min(100%, 240px);
-  object-fit: contain;
+  width: 100%;
+}
+
+.running-dogs-embed a {
+  color: var(--muted-ink);
+  display: block;
+  font-size: 0.65rem;
+  margin-top: 4px;
+  text-decoration: none;
 }
 
 .login-form {
@@ -257,7 +271,7 @@ button:focus-visible {
     padding: 36px 24px 24px;
   }
 
-  .running-dogs {
+  .giphy-embed {
     max-height: 76px;
   }
 

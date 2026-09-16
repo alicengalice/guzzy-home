@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 
 type MediaStatus = "watchlist" | "watched";
@@ -299,14 +298,17 @@ export default function Home() {
         <div className="flower flower-two" aria-hidden="true" />
         
         <section className="login-panel" aria-labelledby="login-title">
-          <Image
-            className="running-dogs"
-            src="/running-dogs.gif"
-            alt=""
-            width={120}
-            height={120}
-            unoptimized
-          />
+          <div className="running-dogs-embed">
+            <iframe
+              className="giphy-embed"
+              src="https://giphy.com/embed/7tpA4NV2rHYm9r3Zcg"
+              title="Running puppy animation"
+              allowFullScreen
+            />
+            <a href="https://giphy.com/stickers/run-omw-pupumaru-7tpA4NV2rHYm9r3Zcg">
+              via GIPHY
+            </a>
+          </div>
           
           <p className="eyebrow">Guzzy Home</p>
           <h1 id="login-title">A little place for movie nights</h1>
