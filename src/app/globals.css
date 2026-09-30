@@ -359,16 +359,48 @@ button:focus-visible {
   text-decoration: none;
 }
 
+.dashboard-brand::after {
+  border-top: 2px dotted #d87473;
+  content: "";
+  margin-left: 2px;
+  width: 14px;
+}
+
 .dashboard-house {
   align-items: center;
   background: var(--blush);
   border: 2px solid var(--ink);
   display: inline-flex;
-  font-family: var(--font-geist-sans), sans-serif;
-  font-size: 0.75rem;
   height: 28px;
   justify-content: center;
+  overflow: hidden;
   width: 28px;
+}
+
+.dashboard-house img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.icon-credit {
+  margin: 32px auto 0;
+  max-width: 760px;
+  padding: 0 24px 20px;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.icon-credit a {
+  color: var(--muted-ink);
+  font-size: 0.68rem;
+  text-decoration: none;
+}
+
+.icon-credit a:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .sign-out-button {

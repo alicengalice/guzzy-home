@@ -81,6 +81,12 @@ Open `http://localhost:3000`, sign in as `admin` with the Supabase user's passwo
 
 No custom domain is required. Vercel provides a `*.vercel.app` production address.
 
+## Credits
+
+- <a href="https://www.flaticon.com/free-icons/y2k" title="y2k icons">Y2k icons created by Eklip Studio - Flaticon</a>
+- <a href="https://www.flaticon.com/free-icons/y2k" title="y2k icons">Y2k icons created by Magnific - Flaticon</a>
+- <a href="https://www.flaticon.com/free-icons/writing" title="writing icons">Writing icons created by Magnific - Flaticon</a>
+
 ## Quality Checks
 
 ```bash

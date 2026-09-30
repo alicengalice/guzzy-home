@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Guzzy Home",
   description: "A private shared space for plans, notes, and movie nights.",
+  icons: {
+    apple: "/assets/home.png",
+    icon: "/assets/home.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
