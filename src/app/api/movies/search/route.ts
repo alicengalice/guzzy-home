@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { isValidSessionToken, sessionCookieName } from "@/lib/auth";
+import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 type OmdbSearchItem = {
   imdbID: string;
@@ -21,9 +20,13 @@ type OmdbResponse = {
 };
 
 export async function GET(request: NextRequest) {
-  const cookieStore = await cookies();
-  if (!isValidSessionToken(cookieStore.get(sessionCookieName)?.value)) {
-    return NextResponse.json({ error: "You must sign in as the admin first." }, { status: 401 });
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json({ error: "Supabase is not configured yet." }, { status: 503 });
+  }
+  const supabase = await createSupabaseServerClient();
+  const { data: authData } = await supabase.auth.getClaims();
+  if (!authData?.claims?.sub) {
+    return NextResponse.json({ error: "You must sign in first." }, { status: 401 });
   }
 
   const query = request.nextUrl.searchParams.get("q")?.trim();

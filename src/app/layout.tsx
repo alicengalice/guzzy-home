@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Guzzy Home",
-  description: "A cozy place for movie nights, powered by Gus.",
+  description: "A private shared space for plans, notes, and movie nights.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

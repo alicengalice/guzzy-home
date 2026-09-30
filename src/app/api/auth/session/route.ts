@@ -1,9 +1,12 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { isValidSessionToken, sessionCookieName } from "@/lib/auth";
+import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const authenticated = isValidSessionToken(cookieStore.get(sessionCookieName)?.value);
-  return NextResponse.json({ authenticated });
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json({ authenticated: false, configured: false });
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.auth.getClaims();
+  return NextResponse.json({ authenticated: Boolean(data?.claims?.sub), configured: true });
 }
